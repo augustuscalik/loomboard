@@ -130,18 +130,22 @@ def notify(app, pid, skip_user, title, body, only=None):
 
 
 # ---- due date reminder ----
-REMIND_HOUR = 9          # Turkey time; whatever the server time zone is
 CHECK_EVERY = 600
 
 
-def tr_now():
-    from datetime import datetime, timedelta, timezone
-    return datetime.now(timezone(timedelta(hours=3)))
+def local_now():
+    """Now in the configured time zone (TIMEZONE), whatever the server's own zone is."""
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+    try:
+        return datetime.now(ZoneInfo(config.TIMEZONE))
+    except Exception:  # unknown zone name or no tz database
+        return datetime.now(timezone.utc)
 
 
 async def remind(app, today: str | None = None) -> int:
     """Announces unfinished tasks that are due today or overdue, once (per task and date). Returns the number of tasks sent."""
-    db, today = app.state.db, today or tr_now().strftime("%Y-%m-%d")
+    db, today = app.state.db, today or local_now().strftime("%Y-%m-%d")
     rows = await db.fetch(
         """SELECT r.project_id, r.id, r.data, p.name FROM records r JOIN projects p ON p.id = r.project_id AND NOT p.archived
            WHERE r.kind = 'tasks' AND coalesce(r.data->>'due','') <> '' AND r.data->>'due' <= $1 AND coalesce(r.data->>'status','todo') <> 'done'
@@ -157,7 +161,7 @@ async def remind(app, today: str | None = None) -> int:
 async def remind_loop(app):
     while True:
         try:
-            if tr_now().hour >= REMIND_HOUR:
+            if local_now().hour >= config.REMINDER_HOUR:
                 await remind(app)
         except asyncio.CancelledError:
             raise

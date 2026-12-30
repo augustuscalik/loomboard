@@ -95,6 +95,8 @@ Les tests n'appellent jamais la vraie API Claude. La structure du code est décr
 
 Copiez `web/locales/tr.json` et `server/app/locales/tr.json` avec le code de votre langue, traduisez les valeurs et ajoutez le code à `LANGS` dans `web/js/i18n.js` et `server/app/i18n.py`.
 
+Les traductions autres que l'anglais et le turc n'ont pas été écrites par des locuteurs natifs. Si quelque chose sonne faux dans votre langue, une correction du fichier de dictionnaire est la bienvenue.
+
 ## Licence
 
 [GNU Affero General Public License v3.0](../LICENSE). Si vous exploitez une version modifiée pour d'autres personnes, vous devez leur en proposer le code source.

@@ -95,6 +95,8 @@ Die Tests rufen nie die echte Claude API auf. Der Aufbau des Codes ist im [engli
 
 `web/locales/tr.json` und `server/app/locales/tr.json` auf deinen Sprachcode kopieren, die Werte übersetzen und den Code in `LANGS` in `web/js/i18n.js` und `server/app/i18n.py` eintragen.
 
+Die Übersetzungen außer Englisch und Türkisch stammen nicht von Muttersprachlern. Wenn etwas in deiner Sprache falsch klingt, ist eine Korrektur der Wörterbuchdatei sehr willkommen.
+
 ## Lizenz
 
 [GNU Affero General Public License v3.0](../LICENSE). Wer eine veränderte Version für andere betreibt, muss ihnen deren Quellcode anbieten.

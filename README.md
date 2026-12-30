@@ -10,6 +10,10 @@ Built for projects where every conversation turns into a part to buy, a job to d
 
 > **A Claude API key is required.** Loomboard is built on Anthropic's Claude API and talks to nothing else. Without a valid key the app shows a lock screen instead of opening.
 
+## Why this exists
+
+I am rebuilding the electronics of a 1986 Mercedes W124 with a friend: a new body controller on CAN and an engine running rusEFI. Our decisions lived in a chat app, the parts in a spreadsheet, the wiring on paper, and none of them agreed with each other. Loomboard started as the one page where all of that stays together, and it grew from there. The example project in `examples/` is that car.
+
 ## Features
 
 | | |
@@ -60,6 +64,7 @@ docker compose exec -T app python -m app.admin import - --owner YOU@EXAMPLE.COM 
 - **Sign-in** is Google only (OpenID Connect) and only for e-mail addresses on the allow list, which the admin manages inside the app. In Google Cloud > APIs & Services > Credentials create an OAuth client (Web application) with the redirect URI `https://YOUR_DOMAIN/auth/google/callback`.
 - **Certificate:** `TLS_MODE=local` gives a self-signed certificate (browser warning). For a real one set `TLS_MODE=cloudflare` and a `CLOUDFLARE_API_TOKEN` limited to DNS edit on your zone (Let's Encrypt over DNS-01, no open ports needed).
 - **Claude:** `ANTHROPIC_API_KEY` is required. `CLAUDE_MODEL` picks the model; `CLAUDE_USER_USD` and `CLAUDE_TOTAL_USD` are the monthly limits in USD per person and in total.
+- **Reminders** for tasks due today go out once a day after `REMINDER_HOUR` (default 9) in `TIMEZONE` (default UTC, e.g. `Europe/Berlin`).
 - After changing `.env` run `docker compose up -d` (`restart` does not re-read it).
 
 ### Putting it on the internet
@@ -124,6 +129,8 @@ The project started in Turkish: URL routes, element ids and a few stored codes a
 ### Adding a language
 
 Copy `web/locales/tr.json` and `server/app/locales/tr.json` to your language code, translate the values, and add the code to `LANGS` in `web/js/i18n.js` and `server/app/i18n.py`.
+
+Translations other than English and Turkish were not written by native speakers. If something reads wrong in your language, a fix to the dictionary file is very welcome.
 
 ## License
 

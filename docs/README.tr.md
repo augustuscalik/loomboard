@@ -10,6 +10,10 @@ Her konuşmanın alınacak bir parçaya, yapılacak bir işe ya da çekilecek bi
 
 > **Claude API anahtarı zorunludur.** Loomboard Anthropic'in Claude API'si üzerine kuruludur ve başka hiçbir servisle konuşmaz. Geçerli bir anahtar yoksa uygulama açılmaz, kilit ekranı gösterir.
 
+## Neden var
+
+Bir arkadaşımla 1986 model bir Mercedes W124'ün elektroniğini baştan kuruyoruz: CAN üzerinde yeni bir gövde beyni ve rusEFI ile çalışan bir motor. Kararlarımız bir sohbet uygulamasında, parçalar bir tabloda, tesisat kâğıt üstündeydi ve hiçbiri birbirini tutmuyordu. Loomboard bunların hepsinin bir arada durduğu tek sayfa olarak başladı, sonra büyüdü. `examples/` içindeki örnek proje o araba.
+
 ## Özellikler
 
 | | |
@@ -94,6 +98,8 @@ Testler gerçek Claude API'sine gitmez. Kodun yapısı [İngilizce README](../RE
 ### Dil eklemek
 
 `web/locales/tr.json` ve `server/app/locales/tr.json` dosyalarını kendi dil kodunla kopyala, değerleri çevir ve kodu `web/js/i18n.js` ile `server/app/i18n.py` içindeki `LANGS` listesine ekle.
+
+İngilizce ve Türkçe dışındaki çevirileri o dili ana dili olarak konuşan biri yazmadı. Kendi dilinde yanlış duran bir şey görürsen sözlük dosyasına düzeltme göndermen çok makbule geçer.
 
 ## Lisans
 

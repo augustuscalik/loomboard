@@ -30,3 +30,10 @@ if _test and re.fullmatch(r"http://[a-z0-9-]+(:\d+)?", _test):
 CLAUDE_MODEL = os.environ.get("CLAUDE_MODEL", "").strip() or "claude-opus-5-6"
 CLAUDE_USER_USD = _usd("CLAUDE_USER_USD", 10)    # monthly limit per person
 CLAUDE_TOTAL_USD = _usd("CLAUDE_TOTAL_USD", 20)  # total for everyone
+
+# Due-date reminders go out once a day after this hour, in this time zone (IANA name, e.g. Europe/Berlin).
+TIMEZONE = os.environ.get("TIMEZONE", "").strip() or "UTC"
+try:
+    REMINDER_HOUR = min(23, max(0, int(os.environ.get("REMINDER_HOUR", "") or 9)))
+except ValueError:
+    REMINDER_HOUR = 9
