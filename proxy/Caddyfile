@@ -1,0 +1,27 @@
+# TLS_MODE=local      : Caddy's own certificate (the browser warns)
+# TLS_MODE=cloudflare : Let's Encrypt, DNS-01 (no port opened to the internet)
+{
+	servers {
+		# For the client address, only a proxy on the private network (e.g. the Cloudflare Tunnel container) is trusted.
+		trusted_proxies static private_ranges
+	}
+}
+(tls_local) {
+	tls internal
+}
+(tls_cloudflare) {
+	tls {
+		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+		resolvers 1.1.1.1
+	}
+}
+{$DOMAIN} {
+	import tls_{$TLS_MODE}
+	header -Server
+	request_body {
+		max_size 8MB
+	}
+	encode
+	request_header -CF-Connecting-IP
+	reverse_proxy app:8000
+}

@@ -1,0 +1,1517 @@
+{
+ "projects/w124-body": {
+  "name": "W124 Body Controller",
+  "desc": "1986 300E body electronics: three boxes on one CAN bus",
+  "rules": "Parts must be available from local suppliers. Board designs should suit single-sided PCB or perfboard; avoid fine-pitch SMD parts. Do not draw the 5 V supply board until asked.",
+  "last": "Claude: I have put what I know on the board.",
+  "lastAt": 1798558816083,
+  "at": 1798500001000
+ },
+ "projects/w124-engine": {
+  "name": "W124 Engine / rusEFI",
+  "desc": "M103 3.0, sequential injection, coil-on-plug ignition",
+  "rules": "Before preparing a new .msq file, discuss the reasons and the plan first; create it only when asked. Parts come from local suppliers only.",
+  "last": "Claude: I made the engine side a separate project.",
+  "lastAt": 1798558756083,
+  "at": 1798500002000
+ },
+ "projects/w124-body/parts/sp01": {
+  "name": "Nucleo boards (G491RE and F446ZE)",
+  "qty": "6",
+  "status": "have",
+  "box": "Box controllers",
+  "where": "",
+  "note": "Two are in the bench test of the body module",
+  "at": 1798500003000
+ },
+ "projects/w124-body/parts/sp02": {
+  "name": "ESP32 (ESP-32S)",
+  "qty": "2",
+  "status": "have",
+  "box": "Box controllers",
+  "where": "",
+  "note": "",
+  "at": 1798500004000
+ },
+ "projects/w124-body/parts/sp03": {
+  "name": "SN65HVD230 CAN module",
+  "qty": "5",
+  "status": "have",
+  "box": "Box controllers",
+  "where": "",
+  "note": "Latest delivery; earlier ones are separate",
+  "at": 1798500005000
+ },
+ "projects/w124-body/parts/sp04": {
+  "name": "5 V supply board for Nucleo and ESP",
+  "qty": "3",
+  "status": "buy",
+  "box": "Box controllers",
+  "where": "",
+  "note": "One per box; to be drawn when requested",
+  "at": 1798500006000
+ },
+ "projects/w124-body/parts/sp05": {
+  "name": "BTS7960 driver module",
+  "qty": "4",
+  "status": "have",
+  "box": "Power and drivers",
+  "where": "",
+  "note": "For low beam and window motors",
+  "at": 1798500007000
+ },
+ "projects/w124-body/parts/sp06": {
+  "name": "BTS432E2 (SMD)",
+  "qty": "6",
+  "status": "ordered",
+  "box": "Power and drivers",
+  "where": "Local electronics shop",
+  "note": "Purchased; set to In stock when it arrives",
+  "at": 1798500008000
+ },
+ "projects/w124-body/parts/sp07": {
+  "name": "1206/0805 passives, P6KE27A, 100 µF, 5.0 mm terminal blocks",
+  "qty": "set",
+  "status": "ordered",
+  "box": "Power and drivers",
+  "where": "",
+  "note": "For the light driver board; set to In stock when it arrives",
+  "at": 1798500009000
+ },
+ "projects/w124-body/parts/sp08": {
+  "name": "IRLZ44N MOSFET",
+  "qty": "",
+  "status": "have",
+  "box": "Power and drivers",
+  "where": "",
+  "note": "",
+  "at": 1798500010000
+ },
+ "projects/w124-body/parts/sp09": {
+  "name": "XL4016 buck module",
+  "qty": "",
+  "status": "have",
+  "box": "Power and drivers",
+  "where": "",
+  "note": "",
+  "at": 1798500011000
+ },
+ "projects/w124-body/parts/sp10": {
+  "name": "SN74HCT14N level shifter",
+  "qty": "",
+  "status": "have",
+  "box": "Lighting",
+  "where": "",
+  "note": "For the WS2812B data line",
+  "at": 1798500012000
+ },
+ "projects/w124-body/parts/sp11": {
+  "name": "WS2812B 5V 144 LED/m",
+  "qty": "~5 m",
+  "status": "have",
+  "box": "Lighting",
+  "where": "",
+  "note": "Plan: tail 2×120 cm + front indicators 2×30 cm = 3 m",
+  "at": 1798500013000
+ },
+ "projects/w124-body/parts/sp12": {
+  "name": "CAT6 cable Digitus DK-1617-100",
+  "qty": "10 m",
+  "status": "buy",
+  "box": "Wiring",
+  "where": "",
+  "note": "Chosen for the CAN bus; set to In stock if already on hand",
+  "at": 1798500014000
+ },
+ "projects/w124-body/parts/sp13": {
+  "name": "Certified USB-C / wireless car charger",
+  "qty": "1",
+  "status": "buy",
+  "box": "Cabin",
+  "where": "",
+  "note": "Buy off the shelf",
+  "at": 1798500015000
+ },
+ "projects/w124-body/parts/sp14": {
+  "name": "24 MHz 8-channel logic analyser",
+  "qty": "1",
+  "status": "have",
+  "box": "Bench",
+  "where": "",
+  "note": "",
+  "at": 1798500016000
+ },
+ "projects/w124-body/parts/sp15": {
+  "name": "UNI-T UTP315TFL-II power supply",
+  "qty": "1",
+  "status": "have",
+  "box": "Bench",
+  "where": "",
+  "note": "",
+  "at": 1798500017000
+ },
+ "projects/w124-body/decisions/sd01": {
+  "title": "Three boxes, one CAN bus",
+  "why": "Front: old fuse/relay bay. Cabin: behind the ashtray. Rear: behind the speaker panel in the boot.",
+  "date": "",
+  "at": 1798500018000
+ },
+ "projects/w124-body/decisions/sd02": {
+  "title": "Boxes are powered through a relay",
+  "why": "Relay instead of MOSFET. The central-locking unlock signal wakes the system; power is cut in sleep.",
+  "date": "",
+  "at": 1798500019000
+ },
+ "projects/w124-body/decisions/sd03": {
+  "title": "Bosch relay as low-beam fallback",
+  "why": "If CAN drops or the BTS fails, the headlight must stay on. Being on in daylight is fine.",
+  "date": "",
+  "at": 1798500020000
+ },
+ "projects/w124-body/decisions/sd04": {
+  "title": "Headlights stay H4 halogen",
+  "why": "Other lamps (tail, indicators, parking, interior) become addressable LEDs.",
+  "date": "",
+  "at": 1798500021000
+ },
+ "projects/w124-body/decisions/sd05": {
+  "title": "Light driver: BTS432E2",
+  "why": "Available from local suppliers.",
+  "date": "",
+  "at": 1798500022000
+ },
+ "projects/w124-body/decisions/sd06": {
+  "title": "Light board is a single-sided PCB",
+  "why": "Double-sided boards mean a slow overseas order; single-sided can be etched locally.",
+  "date": "",
+  "at": 1798500023000
+ },
+ "projects/w124-body/decisions/sd07": {
+  "title": "CAN bus over Ethernet cable",
+  "why": "Digitus CAT6 U/UTP with the plugs cut off; one twisted pair is used.",
+  "date": "",
+  "at": 1798500024000
+ },
+ "projects/w124-body/decisions/sd08": {
+  "title": "Light switch logic",
+  "why": "Short press steps forward: off > parking > low beam > low beam + fog. Long press steps back. Can be changed in firmware later.",
+  "date": "",
+  "at": 1798500025000
+ },
+ "projects/w124-body/tasks/st01": {
+  "title": "Bench test: CAN, LED strip, headlight soft start, relay fallback",
+  "status": "done",
+  "note": "Worked with two Nucleos",
+  "due": "",
+  "at": 1798500026000
+ },
+ "projects/w124-body/tasks/st02": {
+  "title": "Etch and populate the BTS432E2 light board",
+  "status": "doing",
+  "note": "",
+  "due": "",
+  "at": 1798500027000
+ },
+ "projects/w124-body/tasks/st03": {
+  "title": "Assemble the cabin box",
+  "status": "todo",
+  "note": "Interior lighting, gauges, switches",
+  "due": "",
+  "at": 1798500028000
+ },
+ "projects/w124-body/tasks/st04": {
+  "title": "Rebuild the front box",
+  "status": "todo",
+  "note": "Replaces the current ESP and BTS board; fog lamps share one line",
+  "due": "",
+  "at": 1798500029000
+ },
+ "projects/w124-body/tasks/st05": {
+  "title": "Build the rear box",
+  "status": "todo",
+  "note": "Tail, indicators, parking, reverse",
+  "due": "",
+  "at": 1798500030000
+ },
+ "projects/w124-body/tasks/st06": {
+  "title": "Have rusEFI broadcast RPM and coolant temperature on CAN",
+  "status": "todo",
+  "note": "It reads the AEM over CAN today; whether it broadcasts is unknown",
+  "due": "",
+  "at": 1798500031000
+ },
+ "projects/w124-body/tasks/st07": {
+  "title": "Drive the tachometer and temperature gauge",
+  "status": "todo",
+  "note": "The single-pin temperature sender is unused and available",
+  "due": "",
+  "at": 1798500032000
+ },
+ "projects/w124-body/tasks/st08": {
+  "title": "Fix reading of the wiper/indicator stalk",
+  "status": "todo",
+  "note": "Step voltages vary between readings; the selector sometimes triggers wiper speed 2. The stalk itself stays.",
+  "due": "",
+  "at": 1798500033000
+ },
+ "projects/w124-body/tasks/st09": {
+  "title": "Design the 5 V supply board",
+  "status": "waiting",
+  "note": "Waiting until someone says \"draw it\"",
+  "due": "",
+  "at": 1798500034000
+ },
+ "projects/w124-body/tasks/st10": {
+  "title": "Drive the window motors with BTS7960",
+  "status": "todo",
+  "note": "Only the two front windows are electric; they move slowly",
+  "due": "",
+  "at": 1798500035000
+ },
+ "projects/w124-body/notes/sn01": {
+  "title": "Wiring",
+  "text": "Solder + heat shrink + loom tape. No connector standard yet.",
+  "at": 1798500036000
+ },
+ "projects/w124-body/notes/sn02": {
+  "title": "Stalk switch",
+  "text": "About 12 wires. Common and signal lines go to the box; only the washer pump is fed directly from the stalk. The wiper motor is driven by a BTS7960.",
+  "at": 1798500037000
+ },
+ "projects/w124-body/notes/sn03": {
+  "title": "Speedometer",
+  "text": "The speedometer is cable-driven and the cable is broken.",
+  "at": 1798500038000
+ },
+ "projects/w124-engine/parts/sp01": {
+  "name": "Nucleo-F767ZI (rusEFI)",
+  "qty": "1",
+  "status": "fitted",
+  "box": "ECU",
+  "where": "",
+  "note": "",
+  "at": 1798500039000
+ },
+ "projects/w124-engine/parts/sp02": {
+  "name": "AEM X-Series wideband",
+  "qty": "1",
+  "status": "fitted",
+  "box": "ECU",
+  "where": "",
+  "note": "Read over CAN",
+  "at": 1798500040000
+ },
+ "projects/w124-engine/parts/sp03": {
+  "name": "Bosch 0 280 158 142 injector",
+  "qty": "6",
+  "status": "fitted",
+  "box": "Fuel",
+  "where": "",
+  "note": "On the M104 rail; too large for this engine",
+  "at": 1798500041000
+ },
+ "projects/w124-engine/parts/sp04": {
+  "name": "Bosch 0 280 158 238 injector",
+  "qty": "6",
+  "status": "buy",
+  "box": "Fuel",
+  "where": "Parts shop is checking",
+  "note": "Ford Focus/C-Max 1.6. Candidate smaller injector",
+  "at": 1798500042000
+ },
+ "projects/w124-engine/parts/sp05": {
+  "name": "NGK U5014 (48041) coil",
+  "qty": "6",
+  "status": "fitted",
+  "box": "Ignition",
+  "where": "",
+  "note": "4-pin",
+  "at": 1798500043000
+ },
+ "projects/w124-engine/parts/sp06": {
+  "name": "Bosch 0 281 002 976 MAP",
+  "qty": "1",
+  "status": "fitted",
+  "box": "Sensors",
+  "where": "",
+  "note": "IAT built in",
+  "at": 1798500044000
+ },
+ "projects/w124-engine/parts/sp07": {
+  "name": "Idle valve 837101 / MGA 33603",
+  "qty": "1",
+  "status": "fitted",
+  "box": "Air",
+  "where": "",
+  "note": "Not the M103 original; 2-wire",
+  "at": 1798500045000
+ },
+ "projects/w124-engine/decisions/sd01": {
+  "title": "Fully sequential injection, coil-on-plug ignition",
+  "why": "KE-Jetronic removed. 60-2 crank and cam signals are available.",
+  "date": "",
+  "at": 1798500046000
+ },
+ "projects/w124-engine/decisions/sd02": {
+  "title": "Local suppliers only",
+  "why": "No overseas orders: shipping time and customs.",
+  "date": "",
+  "at": 1798500047000
+ },
+ "projects/w124-engine/decisions/sd03": {
+  "title": "Discuss first, tune file second",
+  "why": "A new .msq is prepared only on explicit request.",
+  "date": "",
+  "at": 1798500048000
+ },
+ "projects/w124-engine/tasks/st01": {
+  "title": "Misfire / stall on throttle lift when warm",
+  "status": "doing",
+  "note": "Fine when cold; trouble starts above ~80 °C. v49 is loaded in the car.",
+  "due": "",
+  "at": 1798500049000
+ },
+ "projects/w124-engine/tasks/st02": {
+  "title": "Compare throttle lift and tip-in feel between v49 and v48",
+  "status": "todo",
+  "note": "This feedback is needed for v50",
+  "due": "",
+  "at": 1798500050000
+ },
+ "projects/w124-engine/tasks/st03": {
+  "title": "Get the stock answer for the smaller injector",
+  "status": "waiting",
+  "note": "0 280 158 238",
+  "due": "",
+  "at": 1798500051000
+ },
+ "projects/w124-engine/tasks/st04": {
+  "title": "Test the idle valve from 35 to 60 % in steps of 5",
+  "status": "todo",
+  "note": "Air flow did not change with the command",
+  "due": "",
+  "at": 1798500052000
+ },
+ "projects/w124-engine/tasks/st05": {
+  "title": "Find the fuel pressure regulator part number",
+  "status": "todo",
+  "note": "For a lower-pressure option",
+  "due": "",
+  "at": 1798500053000
+ },
+ "projects/w124-engine/notes/sn01": {
+  "title": "Harness",
+  "text": "Sensor, injector and coil wires run to the ECU in one taped bundle.",
+  "at": 1798500054000
+ },
+ "projects/w124-body/msgs/s1": {
+  "role": "claude",
+  "text": "I have put what I know on the board: parts, decisions, tasks and two diagrams are ready.\n\n- If parts marked as ordered have arrived, set them to **In stock**.\n- The **low-beam fallback** diagram is my suggestion. Compare it with what you wired on the bench.\n\nLet's talk here; \"make this a decision\", \"add it to the list\" or \"draw it\" is enough.",
+  "at": 1798558816083
+ },
+ "projects/w124-engine/msgs/s1": {
+  "role": "claude",
+  "text": "I made the engine side a separate project. v49 is loaded in the car; for v50 we first talk about throttle lift and tip-in feel. I will not prepare a file until asked.",
+  "at": 1798558816083
+ },
+ "projects/w124-body/boards/b1": {
+  "name": "Overview",
+  "at": 1,
+  "items": [
+   {
+    "id": "zf",
+    "type": "zone",
+    "x": 0,
+    "y": 0,
+    "w": 560,
+    "h": 380,
+    "label": "Front box (old fuse bay)"
+   },
+   {
+    "id": "zc",
+    "type": "zone",
+    "x": 640,
+    "y": 0,
+    "w": 560,
+    "h": 380,
+    "label": "Cabin box (behind ashtray)"
+   },
+   {
+    "id": "zr",
+    "type": "zone",
+    "x": 1280,
+    "y": 0,
+    "w": 560,
+    "h": 380,
+    "label": "Rear box (boot)"
+   },
+   {
+    "id": "nf",
+    "type": "box",
+    "x": 40,
+    "y": 60,
+    "label": "Front Nucleo",
+    "pinsL": [
+     "CANH",
+     "CANL"
+    ],
+    "pinsR": [
+     "Low beam",
+     "High beam",
+     "Fog",
+     "Indicator LED",
+     "Wiper"
+    ],
+    "w": 180
+   },
+   {
+    "id": "lf",
+    "type": "box",
+    "x": 340,
+    "y": 60,
+    "label": "Front loads",
+    "pinsL": [
+     "Low beam",
+     "High beam",
+     "Fog",
+     "Indicator LED",
+     "Wiper"
+    ],
+    "pinsR": [],
+    "w": 180
+   },
+   {
+    "id": "nc",
+    "type": "box",
+    "x": 680,
+    "y": 60,
+    "label": "Cabin Nucleo",
+    "pinsL": [
+     "CANH",
+     "CANL",
+     "Light switch",
+     "Stalk switch",
+     "Unlock"
+    ],
+    "pinsR": [
+     "Interior light",
+     "Gauges",
+     "Windows"
+    ],
+    "w": 220
+   },
+   {
+    "id": "lc",
+    "type": "box",
+    "x": 1000,
+    "y": 60,
+    "label": "Cabin loads",
+    "pinsL": [
+     "Interior light",
+     "Gauges",
+     "Windows"
+    ],
+    "pinsR": [],
+    "w": 170
+   },
+   {
+    "id": "nr",
+    "type": "box",
+    "x": 1320,
+    "y": 60,
+    "label": "Rear Nucleo",
+    "pinsL": [
+     "CANH",
+     "CANL"
+    ],
+    "pinsR": [
+     "Tail LED",
+     "Indicator LED",
+     "Parking",
+     "Reverse"
+    ],
+    "w": 180
+   },
+   {
+    "id": "lr",
+    "type": "box",
+    "x": 1620,
+    "y": 60,
+    "label": "Rear loads",
+    "pinsL": [
+     "Tail LED",
+     "Indicator LED",
+     "Parking",
+     "Reverse"
+    ],
+    "pinsR": [],
+    "w": 180
+   },
+   {
+    "id": "ecu",
+    "type": "box",
+    "x": 300,
+    "y": 560,
+    "label": "rusEFI ECU",
+    "pinsL": [
+     "AEM CAN"
+    ],
+    "pinsR": [
+     "CANH",
+     "CANL"
+    ],
+    "w": 180
+   },
+   {
+    "id": "aem",
+    "type": "box",
+    "x": 40,
+    "y": 560,
+    "label": "AEM wideband",
+    "pinsL": [],
+    "pinsR": [
+     "AEM CAN"
+    ],
+    "w": 160
+   },
+   {
+    "id": "t1",
+    "type": "note",
+    "x": 40,
+    "y": 690,
+    "label": "rusEFI RPM and temperature broadcast not verified yet.\nThe bus needs 120 ohm at each end."
+   },
+   {
+    "id": "cf",
+    "type": "conn",
+    "x": 40,
+    "y": 260,
+    "w": 180,
+    "label": "CAN out",
+    "pinsL": [
+     "CANH",
+     "CANL"
+    ],
+    "pinsR": [
+     "H",
+     "L"
+    ]
+   },
+   {
+    "id": "cc",
+    "type": "conn",
+    "x": 680,
+    "y": 260,
+    "w": 220,
+    "label": "CAN through",
+    "pinsL": [
+     "CANH",
+     "CANL"
+    ],
+    "pinsR": [
+     "H",
+     "L"
+    ]
+   },
+   {
+    "id": "cr",
+    "type": "conn",
+    "x": 1320,
+    "y": 260,
+    "w": 180,
+    "label": "CAN in",
+    "pinsL": [
+     "CANH",
+     "CANL"
+    ],
+    "pinsR": []
+   }
+  ],
+  "wires": [
+   {
+    "id": "w0",
+    "a": {
+     "i": "nf",
+     "p": "Low beam"
+    },
+    "b": {
+     "i": "lf",
+     "p": "Low beam"
+    },
+    "color": "blue"
+   },
+   {
+    "id": "w1",
+    "a": {
+     "i": "nf",
+     "p": "High beam"
+    },
+    "b": {
+     "i": "lf",
+     "p": "High beam"
+    },
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "a": {
+     "i": "nf",
+     "p": "Fog"
+    },
+    "b": {
+     "i": "lf",
+     "p": "Fog"
+    },
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "a": {
+     "i": "nf",
+     "p": "Indicator LED"
+    },
+    "b": {
+     "i": "lf",
+     "p": "Indicator LED"
+    },
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "a": {
+     "i": "nf",
+     "p": "Wiper"
+    },
+    "b": {
+     "i": "lf",
+     "p": "Wiper"
+    },
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "a": {
+     "i": "nc",
+     "p": "Interior light"
+    },
+    "b": {
+     "i": "lc",
+     "p": "Interior light"
+    },
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "a": {
+     "i": "nc",
+     "p": "Gauges"
+    },
+    "b": {
+     "i": "lc",
+     "p": "Gauges"
+    },
+    "color": "blue"
+   },
+   {
+    "id": "w7",
+    "a": {
+     "i": "nc",
+     "p": "Windows"
+    },
+    "b": {
+     "i": "lc",
+     "p": "Windows"
+    },
+    "color": "blue"
+   },
+   {
+    "id": "w8",
+    "a": {
+     "i": "nr",
+     "p": "Tail LED"
+    },
+    "b": {
+     "i": "lr",
+     "p": "Tail LED"
+    },
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "a": {
+     "i": "nr",
+     "p": "Indicator LED"
+    },
+    "b": {
+     "i": "lr",
+     "p": "Indicator LED"
+    },
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "a": {
+     "i": "nr",
+     "p": "Parking"
+    },
+    "b": {
+     "i": "lr",
+     "p": "Parking"
+    },
+    "color": "blue"
+   },
+   {
+    "id": "w11",
+    "a": {
+     "i": "nr",
+     "p": "Reverse"
+    },
+    "b": {
+     "i": "lr",
+     "p": "Reverse"
+    },
+    "color": "blue"
+   },
+   {
+    "id": "w12",
+    "a": {
+     "i": "aem",
+     "p": "AEM CAN"
+    },
+    "b": {
+     "i": "ecu",
+     "p": "AEM CAN"
+    },
+    "color": "purple"
+   },
+   {
+    "id": "c0",
+    "a": {
+     "i": "nf",
+     "p": "CANH"
+    },
+    "b": {
+     "i": "cf",
+     "p": "CANH"
+    },
+    "color": "yellow"
+   },
+   {
+    "id": "c1",
+    "a": {
+     "i": "nf",
+     "p": "CANL"
+    },
+    "b": {
+     "i": "cf",
+     "p": "CANL"
+    },
+    "color": "green"
+   },
+   {
+    "id": "c2",
+    "a": {
+     "i": "cf",
+     "p": "H"
+    },
+    "b": {
+     "i": "cc",
+     "p": "CANH"
+    },
+    "color": "yellow",
+    "label": "CAN H"
+   },
+   {
+    "id": "c3",
+    "a": {
+     "i": "cf",
+     "p": "L"
+    },
+    "b": {
+     "i": "cc",
+     "p": "CANL"
+    },
+    "color": "green",
+    "label": "CAN L"
+   },
+   {
+    "id": "c4",
+    "a": {
+     "i": "nc",
+     "p": "CANH"
+    },
+    "b": {
+     "i": "cc",
+     "p": "CANH"
+    },
+    "color": "yellow"
+   },
+   {
+    "id": "c5",
+    "a": {
+     "i": "nc",
+     "p": "CANL"
+    },
+    "b": {
+     "i": "cc",
+     "p": "CANL"
+    },
+    "color": "green"
+   },
+   {
+    "id": "c6",
+    "a": {
+     "i": "cc",
+     "p": "H"
+    },
+    "b": {
+     "i": "cr",
+     "p": "CANH"
+    },
+    "color": "yellow",
+    "label": "CAN H"
+   },
+   {
+    "id": "c7",
+    "a": {
+     "i": "cc",
+     "p": "L"
+    },
+    "b": {
+     "i": "cr",
+     "p": "CANL"
+    },
+    "color": "green",
+    "label": "CAN L"
+   },
+   {
+    "id": "c8",
+    "a": {
+     "i": "nr",
+     "p": "CANH"
+    },
+    "b": {
+     "i": "cr",
+     "p": "CANH"
+    },
+    "color": "yellow"
+   },
+   {
+    "id": "c9",
+    "a": {
+     "i": "nr",
+     "p": "CANL"
+    },
+    "b": {
+     "i": "cr",
+     "p": "CANL"
+    },
+    "color": "green"
+   },
+   {
+    "id": "c10",
+    "a": {
+     "i": "ecu",
+     "p": "CANH"
+    },
+    "b": {
+     "i": "cc",
+     "p": "CANH"
+    },
+    "color": "yellow"
+   },
+   {
+    "id": "c11",
+    "a": {
+     "i": "ecu",
+     "p": "CANL"
+    },
+    "b": {
+     "i": "cc",
+     "p": "CANL"
+    },
+    "color": "green"
+   }
+  ]
+ },
+ "projects/w124-body/boards/b2": {
+  "name": "Low-beam fallback (proposal)",
+  "at": 2,
+  "items": [
+   {
+    "id": "v",
+    "type": "v12",
+    "x": 60,
+    "y": 30,
+    "label": "+12V"
+   },
+   {
+    "id": "f1",
+    "type": "fuse",
+    "x": 160,
+    "y": 100,
+    "label": "Fuse 1"
+   },
+   {
+    "id": "f2",
+    "type": "fuse",
+    "x": 160,
+    "y": 0,
+    "label": "Fuse 2"
+   },
+   {
+    "id": "mcu",
+    "type": "box",
+    "x": 40,
+    "y": 280,
+    "label": "Front Nucleo",
+    "pinsL": [
+     "5V",
+     "GND"
+    ],
+    "pinsR": [
+     "RPWM",
+     "EN",
+     "Fallback"
+    ],
+    "w": 150
+   },
+   {
+    "id": "bts",
+    "type": "box",
+    "x": 320,
+    "y": 140,
+    "label": "BTS7960",
+    "pinsL": [
+     "RPWM",
+     "LPWM",
+     "R_EN",
+     "L_EN",
+     "VCC",
+     "GND"
+    ],
+    "pinsR": [
+     "B+",
+     "M+",
+     "M-",
+     "B-"
+    ],
+    "w": 170
+   },
+   {
+    "id": "k",
+    "type": "relay",
+    "x": 660,
+    "y": 260,
+    "label": "Bosch relay"
+   },
+   {
+    "id": "l",
+    "type": "lamp",
+    "x": 880,
+    "y": 360,
+    "label": "Low beam H4"
+   },
+   {
+    "id": "q",
+    "type": "mosfet",
+    "x": 640,
+    "y": 420,
+    "label": "IRLZ44N"
+   },
+   {
+    "id": "g1",
+    "type": "gnd",
+    "x": 660,
+    "y": 520,
+    "label": ""
+   },
+   {
+    "id": "g2",
+    "type": "gnd",
+    "x": 960,
+    "y": 430,
+    "label": ""
+   },
+   {
+    "id": "g3",
+    "type": "gnd",
+    "x": 520,
+    "y": 300,
+    "label": ""
+   },
+   {
+    "id": "n",
+    "type": "note",
+    "x": 40,
+    "y": 600,
+    "label": "Draft: compare with the bench wiring.\nWhile the Nucleo is healthy the relay pulls in and the lamp runs through the BTS.\nIf CAN drops or the board stops, the relay releases and 12 V reaches the lamp directly via 87a.\nOn a BTS fault the Nucleo must release the relay itself (by measuring current). Put 10k from gate to ground.\nFit a flyback diode across the coil (85-86)."
+   }
+  ],
+  "wires": [
+   {
+    "id": "w0",
+    "a": {
+     "i": "v",
+     "p": "12V"
+    },
+    "b": {
+     "i": "f1",
+     "p": "1"
+    },
+    "color": "red"
+   },
+   {
+    "id": "w1",
+    "a": {
+     "i": "v",
+     "p": "12V"
+    },
+    "b": {
+     "i": "f2",
+     "p": "1"
+    },
+    "color": "red"
+   },
+   {
+    "id": "w2",
+    "a": {
+     "i": "f1",
+     "p": "2"
+    },
+    "b": {
+     "i": "bts",
+     "p": "B+"
+    },
+    "color": "red",
+    "label": "BTS supply"
+   },
+   {
+    "id": "w3",
+    "a": {
+     "i": "f2",
+     "p": "2"
+    },
+    "b": {
+     "i": "k",
+     "p": "87a"
+    },
+    "color": "red",
+    "label": "fallback supply"
+   },
+   {
+    "id": "w4",
+    "a": {
+     "i": "f2",
+     "p": "2"
+    },
+    "b": {
+     "i": "k",
+     "p": "86"
+    },
+    "color": "red"
+   },
+   {
+    "id": "w5",
+    "a": {
+     "i": "bts",
+     "p": "M+"
+    },
+    "b": {
+     "i": "k",
+     "p": "87"
+    },
+    "color": "blue",
+    "label": "BTS output"
+   },
+   {
+    "id": "w6",
+    "a": {
+     "i": "k",
+     "p": "30"
+    },
+    "b": {
+     "i": "l",
+     "p": "1"
+    },
+    "color": "red"
+   },
+   {
+    "id": "w7",
+    "a": {
+     "i": "l",
+     "p": "2"
+    },
+    "b": {
+     "i": "g2",
+     "p": "GND"
+    },
+    "color": "brown"
+   },
+   {
+    "id": "w8",
+    "a": {
+     "i": "mcu",
+     "p": "RPWM"
+    },
+    "b": {
+     "i": "bts",
+     "p": "RPWM"
+    },
+    "color": "blue"
+   },
+   {
+    "id": "w9",
+    "a": {
+     "i": "mcu",
+     "p": "EN"
+    },
+    "b": {
+     "i": "bts",
+     "p": "R_EN"
+    },
+    "color": "blue"
+   },
+   {
+    "id": "w10",
+    "a": {
+     "i": "mcu",
+     "p": "Fallback"
+    },
+    "b": {
+     "i": "q",
+     "p": "G"
+    },
+    "color": "purple",
+    "label": "relay drive"
+   },
+   {
+    "id": "w11",
+    "a": {
+     "i": "k",
+     "p": "85"
+    },
+    "b": {
+     "i": "q",
+     "p": "D"
+    },
+    "color": "black"
+   },
+   {
+    "id": "w12",
+    "a": {
+     "i": "q",
+     "p": "S"
+    },
+    "b": {
+     "i": "g1",
+     "p": "GND"
+    },
+    "color": "brown"
+   },
+   {
+    "id": "w13",
+    "a": {
+     "i": "bts",
+     "p": "B-"
+    },
+    "b": {
+     "i": "g3",
+     "p": "GND"
+    },
+    "color": "brown"
+   }
+  ]
+ },
+ "projects/w124-engine/boards/b1": {
+  "name": "ECU connections",
+  "at": 1,
+  "items": [
+   {
+    "id": "s1",
+    "type": "box",
+    "x": 40,
+    "y": 40,
+    "label": "Crank 60-2",
+    "pinsL": [],
+    "pinsR": [
+     "Signal"
+    ],
+    "w": 150
+   },
+   {
+    "id": "s2",
+    "type": "box",
+    "x": 40,
+    "y": 130,
+    "label": "Cam",
+    "pinsL": [],
+    "pinsR": [
+     "Signal"
+    ],
+    "w": 150
+   },
+   {
+    "id": "s3",
+    "type": "box",
+    "x": 40,
+    "y": 220,
+    "label": "TPS",
+    "pinsL": [],
+    "pinsR": [
+     "Signal"
+    ],
+    "w": 150
+   },
+   {
+    "id": "s4",
+    "type": "box",
+    "x": 40,
+    "y": 310,
+    "label": "MAP + IAT",
+    "pinsL": [],
+    "pinsR": [
+     "MAP",
+     "IAT"
+    ],
+    "w": 150
+   },
+   {
+    "id": "s5",
+    "type": "box",
+    "x": 40,
+    "y": 420,
+    "label": "Coolant temp (2-pin)",
+    "pinsL": [],
+    "pinsR": [
+     "Signal"
+    ],
+    "w": 150
+   },
+   {
+    "id": "s6",
+    "type": "box",
+    "x": 40,
+    "y": 510,
+    "label": "AEM wideband",
+    "pinsL": [],
+    "pinsR": [
+     "CAN"
+    ],
+    "w": 150
+   },
+   {
+    "id": "e",
+    "type": "box",
+    "x": 420,
+    "y": 120,
+    "label": "rusEFI / Nucleo-F767ZI",
+    "pinsL": [
+     "Crank",
+     "Cam",
+     "TPS",
+     "MAP",
+     "IAT",
+     "Coolant temp",
+     "CAN"
+    ],
+    "pinsR": [
+     "Injectors 1-6",
+     "Coils 1-6",
+     "Idle valve",
+     "Fuel pump"
+    ],
+    "w": 280
+   },
+   {
+    "id": "i",
+    "type": "box",
+    "x": 860,
+    "y": 60,
+    "label": "6 × injector (…142)",
+    "pinsL": [
+     "Drive"
+    ],
+    "pinsR": [],
+    "w": 180
+   },
+   {
+    "id": "b",
+    "type": "box",
+    "x": 860,
+    "y": 160,
+    "label": "6 × NGK U5014",
+    "pinsL": [
+     "Drive"
+    ],
+    "pinsR": [],
+    "w": 180
+   },
+   {
+    "id": "r",
+    "type": "box",
+    "x": 860,
+    "y": 260,
+    "label": "Idle valve 837101",
+    "pinsL": [
+     "Drive"
+    ],
+    "pinsR": [],
+    "w": 180
+   },
+   {
+    "id": "p",
+    "type": "box",
+    "x": 860,
+    "y": 360,
+    "label": "Fuel pump",
+    "pinsL": [
+     "Drive"
+    ],
+    "pinsR": [],
+    "w": 180
+   },
+   {
+    "id": "n",
+    "type": "note",
+    "x": 420,
+    "y": 380,
+    "label": "Functional diagram; real pin numbers are not filled in.\nGive Claude your pin list and it will add them to the box."
+   }
+  ],
+  "wires": [
+   {
+    "id": "w0",
+    "a": {
+     "i": "s1",
+     "p": "Signal"
+    },
+    "b": {
+     "i": "e",
+     "p": "Crank"
+    },
+    "color": "blue"
+   },
+   {
+    "id": "w1",
+    "a": {
+     "i": "s2",
+     "p": "Signal"
+    },
+    "b": {
+     "i": "e",
+     "p": "Cam"
+    },
+    "color": "blue"
+   },
+   {
+    "id": "w2",
+    "a": {
+     "i": "s3",
+     "p": "Signal"
+    },
+    "b": {
+     "i": "e",
+     "p": "TPS"
+    },
+    "color": "blue"
+   },
+   {
+    "id": "w3",
+    "a": {
+     "i": "s4",
+     "p": "MAP"
+    },
+    "b": {
+     "i": "e",
+     "p": "MAP"
+    },
+    "color": "blue"
+   },
+   {
+    "id": "w4",
+    "a": {
+     "i": "s4",
+     "p": "IAT"
+    },
+    "b": {
+     "i": "e",
+     "p": "IAT"
+    },
+    "color": "blue"
+   },
+   {
+    "id": "w5",
+    "a": {
+     "i": "s5",
+     "p": "Signal"
+    },
+    "b": {
+     "i": "e",
+     "p": "Coolant temp"
+    },
+    "color": "blue"
+   },
+   {
+    "id": "w6",
+    "a": {
+     "i": "s6",
+     "p": "CAN"
+    },
+    "b": {
+     "i": "e",
+     "p": "CAN"
+    },
+    "color": "yellow"
+   },
+   {
+    "id": "w7",
+    "a": {
+     "i": "e",
+     "p": "Injectors 1-6"
+    },
+    "b": {
+     "i": "i",
+     "p": "Drive"
+    },
+    "color": "purple"
+   },
+   {
+    "id": "w8",
+    "a": {
+     "i": "e",
+     "p": "Coils 1-6"
+    },
+    "b": {
+     "i": "b",
+     "p": "Drive"
+    },
+    "color": "purple"
+   },
+   {
+    "id": "w9",
+    "a": {
+     "i": "e",
+     "p": "Idle valve"
+    },
+    "b": {
+     "i": "r",
+     "p": "Drive"
+    },
+    "color": "purple"
+   },
+   {
+    "id": "w10",
+    "a": {
+     "i": "e",
+     "p": "Fuel pump"
+    },
+    "b": {
+     "i": "p",
+     "p": "Drive"
+    },
+    "color": "purple"
+   }
+  ]
+ }
+}

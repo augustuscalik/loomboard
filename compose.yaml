@@ -1,0 +1,102 @@
+name: proje-panosu
+x-logging: &logging  # keep container logs from filling the disk
+  driver: json-file
+  options: {max-size: 10m, max-file: "3"}
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_USER: pano
+      POSTGRES_DB: pano
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required in .env}
+    volumes: [db:/var/lib/postgresql/data]
+    networks: [ic]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U pano -h 127.0.0.1]
+      interval: 5s
+      retries: 12
+  app:
+    build: {context: ., dockerfile: server/Dockerfile, target: app}
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      DATABASE_URL: postgresql://pano:${POSTGRES_PASSWORD}@db/pano
+      PUBLIC_URL: https://${DOMAIN}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      DEFAULT_LANG: ${DEFAULT_LANG:-en}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-}
+      CLAUDE_USER_USD: ${CLAUDE_USER_USD:-10}
+      CLAUDE_TOTAL_USD: ${CLAUDE_TOTAL_USD:-20}
+      TZ: Europe/Istanbul
+    volumes: [dosyalar:/veri]
+    depends_on: {db: {condition: service_healthy}}
+    networks: [ic, dis]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/saglik', timeout=3)"]
+      interval: 10s
+      start_period: 10s
+  proxy:
+    build: {context: ., dockerfile: proxy/Dockerfile}
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      DOMAIN: ${DOMAIN}
+      TLS_MODE: ${TLS_MODE:-local}
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN:-}
+    ports: ["443:443"]  # 80 stays closed: the certificate comes via DNS, HSTS keeps the browser on HTTPS
+    volumes: [caddy:/data]
+    depends_on: {app: {condition: service_healthy}}
+    networks: [dis]
+  # To expose it to the internet (optional): Cloudflare Tunnel. No port is opened on the router or firewall.
+  # Starts once .env has TUNNEL_TOKEN and COMPOSE_PROFILES=tunnel. Service address in the Cloudflare dashboard: http://app:8000
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    profiles: [tunnel]
+    restart: unless-stopped
+    logging: *logging
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:-}
+    depends_on: {app: {condition: service_healthy}}
+    networks: [dis]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+  # Takes a backup every night at 03:00, verifies it by restoring, deletes those older than BACKUP_DAYS days.
+  backup:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      PGHOST: db
+      PGUSER: pano
+      PGDATABASE: pano
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      BACKUP_DAYS: ${BACKUP_DAYS:-30}
+      TZ: Europe/Istanbul
+    volumes:
+      - ${BACKUP_DIR:-./yedek}:/yedek
+      - dosyalar:/dosyalar:ro
+      - ./tools/backup.sh:/backup.sh:ro
+    entrypoint: [/bin/sh, /backup.sh]
+    depends_on: {db: {condition: service_healthy}}
+    networks: [ic]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: [CMD-SHELL, "grep -Eq \"^(.* )?(OK|TAMAM):\" /yedek/son-durum.txt && [ -n \"$(find /yedek/son-durum.txt -mmin -1560)\" ]"]
+      interval: 1h
+      start_period: 5m
+      start_interval: 15s
+networks:
+  ic: {internal: true}
+  dis: {}
+volumes:
+  db:
+  dosyalar:
+  caddy:

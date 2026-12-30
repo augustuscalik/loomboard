@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Loomboard</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123f4d">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/ikon-180.png">
+<link rel="stylesheet" href="/css/fonts.css"><link rel="stylesheet" href="/css/app.css">
+<script type="module" src="/js/app.js"></script>
+</head><body>
+<div id="giris" hidden><h1>Loomboard</h1><p id="girismsg" role="status"></p><a id="google" class="hot btn" href="/auth/google/login" data-i>Sign in with Google</a></div>
+<div id="yok" hidden><h1>Loomboard</h1><p role="status" data-i>Cannot reach the server. It will open by itself when the connection is back.</p><button id="yine" class="hot" data-i>Try now</button></div>
+<div id="kilit" hidden><h1>Loomboard</h1><p id="kilitmsg" role="alert"></p><p id="kilitnot"></p></div>
+<div id="app" data-view="list" hidden>
+<aside id="rail"><header><h1>Loomboard</h1><span><button id="find" aria-label="Search (Ctrl+K)" title="Search (Ctrl+K)" data-ia="aria-label title" data-i>Search</button><button id="newp" data-i>+ New</button></span></header>
+<nav id="plist" aria-label="Projects" data-ia="aria-label"></nav>
+<footer><div id="stat" role="status" data-i>Connecting…</div><div id="who"><span id="myname"></span><button id="bell" hidden></button><button id="people" hidden data-i>People</button><button id="keys" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)" data-ia="aria-label title">?</button><button id="out" data-i>Sign out</button></div></footer></aside>
+<div id="empty" data-i>Pick a project on the left or start a new one.</div>
+<main id="main" hidden>
+<header id="top"><button id="back" aria-label="Back to projects" data-ia="aria-label" data-i>‹ Back</button><div><h2 id="pname"></h2><p id="pdesc"></p></div><select id="pstat" aria-label="Project status" data-ia="aria-label"></select><button id="pset" class="line" data-i>Settings</button></header>
+<nav id="tabs" role="tablist"><button role="tab" data-t="chat" data-i>Chat</button><button role="tab" data-t="tasks" data-i>Tasks</button><button role="tab" data-t="parts" data-i>Parts</button><button role="tab" data-t="log" data-i>Decisions</button><button role="tab" data-t="draw" data-i>Drawing</button><button role="tab" data-t="gecmis" data-i>History</button></nav>
+<section id="chat"><div id="pins" hidden></div><div id="msgs" aria-live="polite"></div>
+<form id="comp"><div id="re" hidden></div><div id="pics" hidden></div><div><button type="button" id="clip" class="line" aria-label="Add photo" title="Add photo" data-ia="aria-label title">＋</button><input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple hidden><textarea id="msg" rows="1" maxlength="20000" placeholder="Write to the project…" aria-label="Message" data-ia="placeholder aria-label"></textarea><button id="send" class="hot" data-i>Send</button></div>
+<div id="opts"><label><input type="checkbox" id="ask" disabled><span id="askl" data-i>Claude is off</span></label><label id="webl" hidden><input type="checkbox" id="web"><span data-i>Search the web</span></label><span id="cuse"></span></div></form></section>
+<section id="work">
+<div id="subs" role="group" aria-label="Subprojects" data-ia="aria-label"></div>
+<div class="pane" id="p-tasks"><div class="bar"><h3 data-i>Tasks</h3><select id="tf" aria-label="Whose tasks" data-ia="aria-label" hidden></select><button class="line" id="tcsv" data-i>Download CSV</button><button class="hot" data-add="tasks" data-i>+ Task</button></div><div class="prog"><i id="tprog"></i></div><div id="kan"></div></div>
+<div class="pane" id="p-parts"><div class="bar"><h3 data-i>Parts list</h3><input id="pq" type="search" placeholder="Search" aria-label="Search parts" data-ia="placeholder aria-label"><select id="pf" aria-label="Status" data-ia="aria-label"><option value="" data-i>All</option></select><button class="line" id="csv" data-i>Download CSV</button><button class="line" id="bom" data-i>Import BOM</button><button class="hot" data-add="parts" data-i>+ Part</button></div><p id="ptop" class="none" hidden></p><div id="parts"></div></div>
+<div class="pane" id="p-log"><div id="logs"><section><div class="bar"><h3 data-i>Decisions</h3><button class="hot" data-add="decisions" data-i>+ Decision</button></div><div id="decs"></div></section><section><div class="bar"><h3 data-i>Notes</h3><button class="line" data-add="notes" data-i>+ Note</button></div><div id="nots"></div></section></div></div>
+<div class="pane" id="p-gecmis" hidden><div class="bar"><h3 data-i>History</h3></div><div id="gliste"></div></div>
+<div id="p-draw"><div id="tb"><select id="bsel" aria-label="Select drawing" data-ia="aria-label"></select><button id="bnew" class="line" data-i>+ Drawing</button><button id="tedit" aria-pressed="false" data-i>Edit</button><button id="bren" class="ed" data-i>Drawing name</button><button id="bsur" class="ed" data-i>Versions</button><button id="tsel" class="ed" aria-pressed="true" data-i>Select</button><button id="tpen" class="ed" aria-pressed="false" data-i>Pen</button><button id="undo" class="ed" data-i>Undo</button><button id="redo" class="ed" data-i>Redo</button><button id="zo" aria-label="Zoom out" data-ia="aria-label">−</button><button id="zi" aria-label="Zoom in" data-ia="aria-label">+</button><button id="fit" data-i>Fit</button><button id="bfind" data-i>Find</button><button id="blist" data-i>Wire list</button><button id="png">PNG</button><button id="svgx">SVG</button><button id="pdf">PDF</button></div>
+<div id="pal"></div><div id="cv"><svg id="svg" aria-label="Drawing area" data-ia="aria-label"></svg><div id="insp" hidden></div><div id="hint"></div></div>
+<form id="ask2"><input id="dq" disabled maxlength="2000" placeholder="Claude is off" aria-label="Describe a drawing to Claude" data-ia="placeholder aria-label"><button id="dgo" class="hot" disabled data-i>Draw</button></form></div>
+</section>
+</main></div>
+<datalist id="kesitler"><option value="0.35"><option value="0.5"><option value="0.75"><option value="1"><option value="1.5"><option value="2.5"><option value="4"><option value="6"><option value="10"><option value="16"><option value="25"></datalist>
+<dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+<div id="yazdir"></div>
+</body></html>

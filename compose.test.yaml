@@ -1,0 +1,42 @@
+# Test environment fully separate from the live system. To run: ./test.sh
+name: pano-test
+x-db: &db
+  image: postgres:17-alpine
+  environment: {POSTGRES_USER: pano, POSTGRES_DB: pano, POSTGRES_PASSWORD: test}
+  tmpfs: [/var/lib/postgresql/data]
+  healthcheck: {test: [CMD-SHELL, pg_isready -U pano -h 127.0.0.1], interval: 1s, retries: 30}
+services:
+  db1: *db
+  db2: *db
+  unit:
+    build: {context: ., dockerfile: server/Dockerfile, target: test}
+    environment: {DATABASE_URL: "postgresql://pano:test@db1/pano", PUBLIC_URL: "https://pano.test", FILES_DIR: /tmp, REMINDERS: "0", DEFAULT_LANG: tr, ANTHROPIC_API_KEY: sahte-anahtar, TEST_CLAUDE_URL: "http://closed:9"}
+    depends_on: {db1: {condition: service_healthy}}
+  app:
+    build: {context: ., dockerfile: server/Dockerfile, target: app}
+    environment: {DATABASE_URL: "postgresql://pano:test@db2/pano", PUBLIC_URL: "https://pano.test", DEFAULT_LANG: tr, ANTHROPIC_API_KEY: sahte-anahtar, TEST_CLAUDE_URL: "http://fake:9000", ANTHROPIC_BASE_URL: "http://kullanilmaz.test"}
+    depends_on: {db2: {condition: service_healthy}, fake: {condition: service_started}}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/saglik', timeout=3)"]
+      interval: 1s
+      retries: 30
+  fake:  # fake Anthropic API: tests never reach the real API
+    build: {context: ., dockerfile: server/Dockerfile, target: test}
+    command: [uvicorn, tests.fake_claude:app, --host, 0.0.0.0, --port, "9000"]
+  proxy:
+    build: {context: ., dockerfile: proxy/Dockerfile}
+    environment: {DOMAIN: pano.test, TLS_MODE: local}
+    depends_on: {app: {condition: service_healthy}}
+    networks: {default: {aliases: [pano.test]}}
+  browser:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM mcr.microsoft.com/playwright/python:v1.49.1-noble
+        RUN pip install --no-cache-dir --break-system-packages playwright==1.49.1
+        COPY server/tests/browser.py /browser.py
+        COPY server/tests/tour.py /tour.py
+    shm_size: 512m
+    volumes: ["${OUT:-/tmp/pano-test}:/out"]
+    entrypoint: [timeout, "240", python3, /browser.py]
+    depends_on: [proxy]
